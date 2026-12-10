@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Portal — Standalone Vanilla HTML/CSS/JS Embed</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">V</span>
+      <strong>Standalone Vanilla HTML Partner Portal</strong>
+    </div>
+    <span class="mode-badge">No Sign-In · Pure HTML/CSS/JS &lt;script&gt;</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">STANDALONE HTML + CSS + JS · NO REACT · NO BUILD STEP</div>
+        <h1>The Teacher App — Vanilla Script Embed</h1>
+        <p class="subtitle">
+          This standalone static site embeds The Teacher App directly using a <code>&lt;script&gt;</code> tag and
+          fetches its partner auto-login token from the Next.js backend over ngrok.
+        </p>
+      </div>
+      <div class="actions">
+        <span id="vanilla-status-pill" class="pill" data-state="loading">Initializing &lt;script&gt;…</span>
+        <button id="vanilla-reload-btn" class="btn" type="button">Reload via embed.js ↻</button>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Vanilla embed metadata">
+      <div class="card">
+        <div class="card-kicker">FRONTEND STACK</div>
+        <div class="card-value">Pure HTML + CSS + JS</div>
+        <div class="card-sub">No framework or build step required</div>
+      </div>
+      <div class="card">
+        <div class="card-kicker">NEXT.JS BACKEND (NGROK)</div>
+        <div class="card-value">POST https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</div>
+        <div class="card-sub">Same single Next.js BE instance</div>
+      </div>
+      <div class="card">
+        <div class="card-kicker">IFRAME TARGET</div>
+        <div class="card-value">https://bharticlone.dev.vinove.com/hi/</div>
+        <div class="card-sub">Configured via data-frontend-url &amp; data-path</div>
+      </div>
+      <div class="card">
+        <div class="card-kicker">PARTNER PROFILE</div>
+        <div class="card-value">Demo Partner School</div>
+        <div class="card-sub">Teacher role · Auto-login</div>
+      </div>
+    </section>
+
+    <section class="snippet-box" aria-label="Script tag used on this page">
+      <div class="snippet-title">ACTIVE &lt;SCRIPT&gt; TAG IN INDEX.HTML</div>
+      <pre><code>&lt;script
+  src="./embed.js"
+  data-frontend-url="https://bharticlone.dev.vinove.com"
+  data-path="/hi/"
+  data-partner-endpoint="https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token"
+  data-container="#teacher-app-frame"
+  data-width="100%"
+  data-height="72vh"
+&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="frame-shell" aria-label="Embedded Teacher App container">
+      <div class="frame-bar">
+        <span>&lt;iframe&gt; boundary (#teacher-app-frame) — mounted by embed.js</span>
+        <span>BE: https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</span>
+      </div>
+      <div id="teacher-app-frame"></div>
+    </section>
+
+    <section class="diagram-card" aria-label="Mermaid architecture flow">
+      <div class="diagram-head">
+        <h2>Architecture Flow (Standalone HTML + embed.js → Next.js BE → Teacher App iFrame)</h2>
+        <span class="eyebrow">Rendered with Mermaid</span>
+      </div>
+      <div id="vanilla-mermaid-canvas" class="diagram-canvas">Rendering Mermaid diagram…</div>
+      <details class="diagram-source">
+        <summary>View Mermaid source</summary>
+        <pre><code id="vanilla-mermaid-source"></code></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>demo-embedded-vanilla (Standalone HTML/CSS/JS Host)</span>
+    <span>Backend: https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</span>
+  </footer>
+
+  <!-- Uses local ./embed.js so ngrok-free browser interstitial never blocks <script> loading,
+       while data-partner-endpoint calls the ngrok Next.js BE with ngrok-skip-browser-warning. -->
+  <script
+    src="./embed.js"
+    data-frontend-url="https://bharticlone.dev.vinove.com"
+    data-path="/hi/"
+    data-partner-endpoint="https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token"
+    data-container="#teacher-app-frame"
+    data-width="100%"
+    data-height="72vh"
+  ></script>
+  <script src="./mermaid.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
