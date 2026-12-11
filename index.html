@@ -39,40 +39,32 @@
       </div>
       <div class="card">
         <div class="card-kicker">NEXT.JS BACKEND (NGROK)</div>
-        <div class="card-value">POST https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</div>
+        <div class="card-value" data-config="backend-endpoint-card">Loading from config.js…</div>
         <div class="card-sub">Same single Next.js BE instance</div>
       </div>
       <div class="card">
         <div class="card-kicker">IFRAME TARGET</div>
-        <div class="card-value">https://bharticlone.dev.vinove.com/hi/</div>
-        <div class="card-sub">Configured via data-frontend-url &amp; data-path</div>
+        <div class="card-value" data-config="iframe-target-card">Loading from config.js…</div>
+        <div class="card-sub">Configured via config.js (frontendUrl &amp; path)</div>
       </div>
       <div class="card">
         <div class="card-kicker">PARTNER PROFILE</div>
-        <div class="card-value">Demo Partner School</div>
-        <div class="card-sub">Teacher role · Auto-login</div>
+        <div class="card-value" data-config="partner-profile-card">Loading from config.js…</div>
+        <div class="card-sub" data-config="partner-role-card">Auto-login</div>
       </div>
     </section>
 
     <section class="snippet-box" aria-label="Script tag used on this page">
-      <div class="snippet-title">ACTIVE &lt;SCRIPT&gt; TAG IN INDEX.HTML</div>
-      <pre><code>&lt;script
-  src="./embed.js"
-  data-frontend-url="https://bharticlone.dev.vinove.com"
-  data-path="/hi/"
-  data-partner-endpoint="https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token"
-  data-container="#teacher-app-frame"
-  data-width="100%"
-  data-height="72vh"
-&gt;&lt;/script&gt;</code></pre>
+      <div class="snippet-title">ACTIVE &lt;SCRIPT&gt; CONFIG (GENERATED FROM CONFIG.JS)</div>
+      <pre><code data-config="script-snippet">Loading from config.js…</code></pre>
     </section>
 
     <section class="frame-shell" aria-label="Embedded Teacher App container">
       <div class="frame-bar">
-        <span>&lt;iframe&gt; boundary (#teacher-app-frame) — mounted by embed.js</span>
-        <span>BE: https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</span>
+        <span data-config="frame-boundary-label">&lt;iframe&gt; boundary — mounted by embed.js</span>
+        <span data-config="frame-backend-label">BE: …</span>
       </div>
-      <div id="teacher-app-frame"></div>
+      <div class="embed-frame-host" data-config="embed-container"></div>
     </section>
 
     <section class="diagram-card" aria-label="Mermaid architecture flow">
@@ -90,20 +82,14 @@
 
   <footer class="footer">
     <span>demo-embedded-vanilla (Standalone HTML/CSS/JS Host)</span>
-    <span>Backend: https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token</span>
+    <span data-config="footer-backend-label">Backend: …</span>
   </footer>
 
+  <!-- Single source of truth for URLs and embed options -->
+  <script src="./config.js" defer></script>
   <!-- Uses local ./embed.js so ngrok-free browser interstitial never blocks <script> loading,
-       while data-partner-endpoint calls the ngrok Next.js BE with ngrok-skip-browser-warning. -->
-  <script
-    src="./embed.js"
-    data-frontend-url="https://bharticlone.dev.vinove.com"
-    data-path="/hi/"
-    data-partner-endpoint="https://decidable-drainable-dancing.ngrok-free.dev/api/embed/partner-token"
-    data-container="#teacher-app-frame"
-    data-width="100%"
-    data-height="72vh"
-  ></script>
+       while partnerEndpoint calls the ngrok Next.js BE with ngrok-skip-browser-warning. -->
+  <script id="teacher-app-embed-script" src="./embed.js" data-auto-mount="false" defer></script>
   <script src="./mermaid.min.js" defer></script>
   <script src="./app.js" defer></script>
 </body>

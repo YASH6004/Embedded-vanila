@@ -218,8 +218,8 @@ h1 {
   color: #36442d;
 }
 
-#teacher-app-frame {
-  min-height: 72vh;
+.embed-frame-host {
+  min-height: var(--embed-height);
   background: #ffffff;
 }
 

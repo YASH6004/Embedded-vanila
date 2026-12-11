@@ -44,6 +44,9 @@
     if (path.charAt(0) !== "/") path = "/" + path;
 
     var url = new URL(base + path);
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      throw new Error("Unsupported frontendUrl protocol: " + url.protocol);
+    }
     if (opts.clientId) url.searchParams.set("client_id", opts.clientId);
     if (tokenPayload.access_token) {
       url.searchParams.set("access_token", tokenPayload.access_token);
@@ -52,7 +55,7 @@
   }
 
   function renderError(container, message) {
-    container.innerHTML = "";
+    container.replaceChildren();
     var box = document.createElement("div");
     box.style.cssText =
       "padding:16px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-family:sans-serif;border-radius:8px;font-size:14px;";
@@ -61,7 +64,7 @@
   }
 
   function renderIframe(container, src, opts) {
-    container.innerHTML = "";
+    container.replaceChildren();
     var iframe = document.createElement("iframe");
     iframe.src = src;
     iframe.title = opts.title || "The Teacher App";
@@ -85,13 +88,17 @@
       credentials: opts.credentials || "same-origin",
       headers: { Accept: "application/json" },
     };
+    var endpointUrl;
     try {
-      var endpointUrl = new URL(opts.partnerEndpoint, window.location.href);
-      if (endpointUrl.hostname.indexOf("ngrok") !== -1) {
-        fetchOpts.headers["ngrok-skip-browser-warning"] = "true";
-      }
+      endpointUrl = new URL(opts.partnerEndpoint, window.location.href);
     } catch {
-      // Ignore malformed endpoint URLs here; fetch will surface the error.
+      throw new Error("Invalid partnerEndpoint URL.");
+    }
+    if (endpointUrl.protocol !== "https:" && endpointUrl.protocol !== "http:") {
+      throw new Error("Unsupported partnerEndpoint protocol: " + endpointUrl.protocol);
+    }
+    if (endpointUrl.hostname.indexOf("ngrok") !== -1) {
+      fetchOpts.headers["ngrok-skip-browser-warning"] = "true";
     }
     if (method !== "GET" && method !== "HEAD") {
       fetchOpts.headers["Content-Type"] = "application/json";
