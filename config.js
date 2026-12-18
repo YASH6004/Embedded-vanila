@@ -21,11 +21,17 @@
     partnerRole: "Teacher role · Auto-login",
   });
 
-  // Redirect root GitHub Pages host to the dashboard page when served at /
-  if (
-    window.location.origin === "https://yash6004.github.io" &&
-    (window.location.pathname === "/" || window.location.pathname === "/index.html")
-  ) {
+  // Redirect root host (/ or /index.html) to the /Embedded-vanila/ dashboard page
+  var isRootPath =
+    window.location.pathname === "/" || window.location.pathname === "/index.html";
+  var isLocalHost =
+    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+
+  if (isLocalHost && isRootPath) {
+    window.location.replace(
+      window.location.origin + "/Embedded-vanila/" + window.location.search + window.location.hash
+    );
+  } else if (window.location.origin === "https://yash6004.github.io" && isRootPath) {
     window.location.replace(DASHBOARD_URL);
   }
 })(window);
