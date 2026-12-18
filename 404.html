@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Partner Portal</title>
+  <style>
+    :root {
+      --bg: #f6f4ed;
+      --surface: #ffffff;
+      --ink: #22251f;
+      --muted: #676a61;
+      --accent: #3d4d34;
+      --accent-soft: #dce7d3;
+      --line: rgba(34, 37, 31, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 6%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-dot {
+      color: #5c734e;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 32px 6%;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 10px 28px rgba(34, 37, 31, 0.06);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #f1efe7;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #23261f;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background: #3b4034;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://yash6004.github.io/Embedded-vanila/">
+      <span class="brand-badge">l</span>
+      <span>learnspace<span class="brand-dot">.</span></span>
+    </a>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="not-found-title">
+      <span class="kicker">404 · PAGE NOT FOUND</span>
+      <h1 id="not-found-title">This page is not available</h1>
+      <p>
+        The route you requested does not exist on this static site. Use the main dashboard at
+        <code>https://yash6004.github.io/Embedded-vanila/</code> instead.
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://yash6004.github.io/Embedded-vanila/">Go to Dashboard →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
