@@ -40,7 +40,7 @@
 
   function buildIframeSrc(opts, tokenPayload) {
     var base = (opts.frontendUrl || "http://localhost:3000").replace(/\/+$/, "");
-    var path = tokenPayload.embed_path || opts.path || "/en";
+    var path = opts.path || tokenPayload.embed_path || "/en";
     if (path.charAt(0) !== "/") path = "/" + path;
 
     var url = new URL(base + path);
@@ -119,7 +119,6 @@
     var opts = Object.assign(
       {
         frontendUrl: "http://localhost:3000",
-        path: "/en",
         width: "100%",
         height: "100vh",
       },
@@ -159,7 +158,7 @@
           _scriptEl: currentScript,
           container: ds.container || "",
           frontendUrl: ds.frontendUrl || "http://localhost:3000",
-          path: ds.path || "/en",
+          path: ds.path || "",
           clientId: ds.clientId || "",
           partnerEndpoint: ds.partnerEndpoint || "",
           tokenMethod: ds.tokenMethod || "POST",

@@ -8,11 +8,33 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">V</span>
-      <strong>Standalone Vanilla HTML Partner Portal</strong>
+    <a class="brand" data-portal-link="home" href="https://yash6004.github.io/Embedded-vanila/">
+      <span class="brand-badge">l</span>
+      <span>learnspace<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a data-portal-link="home" href="https://yash6004.github.io/Embedded-vanila/">Home</a>
+      <span class="nav-active">Vanilla SDK</span>
+      <a data-portal-link="iframe" href="https://yash6004.github.io/Embedded-vanila/">Direct iFrame</a>
+    </nav>
+    <div class="topbar-right">
+      <label class="lang-label" for="vanilla-lang-select">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#67775b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <select id="vanilla-lang-select" class="lang-select" aria-label="Select Teacher App language path">
+          <option value="/en/">English (/en/)</option>
+          <option value="/hi/">Hindi (/hi/)</option>
+        </select>
+        <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5f6159" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </label>
+      <a data-portal-link="signin" href="https://yash6004.github.io/Embedded-vanila/" class="auth-btn auth-btn-outline">Sign In</a>
+      <a data-portal-link="signup" href="https://yash6004.github.io/Embedded-vanila/" class="auth-btn auth-btn-dark">Sign Up</a>
     </div>
-    <span class="mode-badge">No Sign-In · Pure HTML/CSS/JS &lt;script&gt;</span>
   </header>
 
   <main class="container">
@@ -86,7 +108,7 @@
   </footer>
 
   <!-- Single source of truth for URLs and embed options -->
-  <script src="./config.js" defer></script>
+  <script src="./config.js"></script>
   <!-- Uses local ./embed.js so ngrok-free browser interstitial never blocks <script> loading,
        while partnerEndpoint calls the ngrok Next.js BE with ngrok-skip-browser-warning. -->
   <script id="teacher-app-embed-script" src="./embed.js" data-auto-mount="false" defer></script>

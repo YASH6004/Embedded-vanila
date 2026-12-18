@@ -62,15 +62,47 @@
   var scriptSrc = (embedScript && embedScript.getAttribute("src")) || "./embed.js";
   var scriptName = scriptSrc.split("/").pop() || "embed.js";
   var method = (cfg.tokenMethod || "POST").toUpperCase();
-  var normalizedPath = normalizePath(cfg.path);
-  var iframeTarget = buildIframeTarget(cfg.frontendUrl, normalizedPath);
+  var langSelect = document.getElementById("vanilla-lang-select");
+  var initialQueryLang = new URLSearchParams(window.location.search).get("lang");
+  var currentPath =
+    initialQueryLang === "hi"
+      ? "/hi/"
+      : initialQueryLang === "en"
+        ? "/en/"
+        : normalizePath(cfg.path);
   var endpointPath = extractPathname(cfg.partnerEndpoint);
+
+  function resolveSafeUrl(urlString) {
+    try {
+      var parsed = new URL(urlString, window.location.href);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch {
+      // fall through
+    }
+    return "";
+  }
+
+  var dashboardUrl = resolveSafeUrl(cfg.dashboardUrl || cfg.partnerEndpoint);
+
+  function syncPortalLinks() {
+    if (!dashboardUrl) return;
+    var links = document.querySelectorAll("[data-portal-link]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute("href", dashboardUrl);
+    }
+  }
+
+  if (langSelect) {
+    langSelect.value = currentPath === "/en/" ? "/en/" : "/hi/";
+  }
 
   function buildScriptSnippet() {
     var lines = ["<script", '  src="' + scriptSrc + '"'];
     var attrPairs = [
       ["data-frontend-url", cfg.frontendUrl],
-      ["data-path", normalizedPath],
+      ["data-path", currentPath],
       ["data-partner-endpoint", cfg.partnerEndpoint],
       ["data-container", cfg.container],
       ["data-width", cfg.width],
@@ -95,7 +127,7 @@
     if (!embedScript) return;
     var attrMap = {
       "data-frontend-url": cfg.frontendUrl,
-      "data-path": normalizedPath,
+      "data-path": currentPath,
       "data-partner-endpoint": cfg.partnerEndpoint,
       "data-token-method": method,
       "data-container": cfg.container,
@@ -115,6 +147,7 @@
   }
 
   function syncConfigToPage() {
+    var iframeTarget = buildIframeTarget(cfg.frontendUrl, currentPath);
     setConfigText("backend-endpoint-card", method + " " + cfg.partnerEndpoint);
     setConfigText("iframe-target-card", iframeTarget);
     setConfigText("partner-profile-card", cfg.partnerProfile || "");
@@ -126,6 +159,7 @@
     setConfigText("frame-backend-label", "BE: " + cfg.partnerEndpoint);
     setConfigText("footer-backend-label", "Backend: " + cfg.partnerEndpoint);
     setConfigText("script-snippet", buildScriptSnippet());
+    syncPortalLinks();
   }
 
   syncConfigToPage();
@@ -159,7 +193,7 @@
       _scriptEl: embedScript,
       container: cfg.container,
       frontendUrl: cfg.frontendUrl,
-      path: normalizedPath,
+      path: currentPath,
       partnerEndpoint: cfg.partnerEndpoint,
       tokenMethod: method,
       credentials: cfg.credentials,
@@ -183,44 +217,62 @@
   var safeScriptSrc = sanitizeMermaidText(scriptSrc);
   var safeMethod = sanitizeMermaidText(method);
   var safeEndpointPath = sanitizeMermaidText(endpointPath);
-  var safeIframePath = sanitizeMermaidText(normalizedPath);
+  var mermaidInitialized = false;
 
-  var diagramSource = [
-    "sequenceDiagram",
-    "  autonumber",
-    "  participant Browser as Static HTML (demo-embedded-vanilla)",
-    "  participant Config as config.js (SSOT)",
-    "  participant SDK as " + sanitizeMermaidText(scriptName) + " SDK",
-    "  participant NextBE as Next.js BE",
-    "  participant API as Integration API",
-    "  participant Frame as Teacher App iFrame",
-    "  Browser->>Config: Load window.EMBED_CONFIG",
-    "  Browser->>SDK: Mount " + safeScriptSrc + " with EMBED_CONFIG",
-    "  SDK->>NextBE: " + safeMethod + " " + safeEndpointPath,
-    "  NextBE->>API: POST /api/v1/integrations/embed/auto-login",
-    "  API-->>NextBE: Return data.access_token",
-    "  NextBE-->>SDK: Return access_token (secret stays server-side)",
-    "  SDK->>Frame: Mount iframe ..." + safeIframePath + "?access_token=...",
-  ].join("\n");
+  function renderMermaid() {
+    var safeIframePath = sanitizeMermaidText(currentPath);
+    var diagramSource = [
+      "sequenceDiagram",
+      "  autonumber",
+      "  participant Browser as Static HTML (demo-embedded-vanilla)",
+      "  participant Config as config.js (SSOT)",
+      "  participant SDK as " + sanitizeMermaidText(scriptName) + " SDK",
+      "  participant NextBE as Next.js BE",
+      "  participant API as Integration API",
+      "  participant Frame as Teacher App iFrame",
+      "  Browser->>Config: Load window.EMBED_CONFIG",
+      "  Browser->>SDK: Mount " + safeScriptSrc + " with EMBED_CONFIG",
+      "  SDK->>NextBE: " + safeMethod + " " + safeEndpointPath,
+      "  NextBE->>API: POST /api/v1/integrations/embed/auto-login",
+      "  API-->>NextBE: Return data.access_token",
+      "  NextBE-->>SDK: Return access_token (secret stays server-side)",
+      "  SDK->>Frame: Mount iframe ..." + safeIframePath + "?access_token=...",
+    ].join("\n");
 
-  if (sourceEl) {
-    sourceEl.textContent = diagramSource;
+    if (sourceEl) {
+      sourceEl.textContent = diagramSource;
+    }
+
+    if (diagramEl && window.mermaid) {
+      if (!mermaidInitialized) {
+        window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
+        mermaidInitialized = true;
+      }
+      void window.mermaid
+        .render("vanilla-standalone-mermaid-svg-" + Date.now(), diagramSource)
+        .then(function (result) {
+          var doc = new DOMParser().parseFromString(result.svg, "image/svg+xml");
+          var svgNode = doc.documentElement;
+          if (svgNode && svgNode.nodeName.toLowerCase() === "svg") {
+            diagramEl.replaceChildren(document.importNode(svgNode, true));
+          }
+        })
+        .catch(function (err) {
+          diagramEl.textContent =
+            err && err.message ? err.message : "Could not render Mermaid diagram.";
+        });
+    }
   }
 
-  if (diagramEl && window.mermaid) {
-    window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
-    void window.mermaid
-      .render("vanilla-standalone-mermaid-svg", diagramSource)
-      .then(function (result) {
-        var doc = new DOMParser().parseFromString(result.svg, "image/svg+xml");
-        var svgNode = doc.documentElement;
-        if (svgNode && svgNode.nodeName.toLowerCase() === "svg") {
-          diagramEl.replaceChildren(document.importNode(svgNode, true));
-        }
-      })
-      .catch(function (err) {
-        diagramEl.textContent =
-          err && err.message ? err.message : "Could not render Mermaid diagram.";
-      });
+  renderMermaid();
+
+  if (langSelect) {
+    langSelect.addEventListener("change", function () {
+      currentPath = langSelect.value === "/en/" ? "/en/" : "/hi/";
+      syncConfigToPage();
+      syncScriptDataset();
+      renderMermaid();
+      mountFromConfig("Switching language to " + currentPath + "…");
+    });
   }
 })();
